@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 2 — Traditional ML baseline.
+Milestone 3 — Hugging Face Transformer.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -11,6 +11,8 @@ Milestone 2 — Traditional ML baseline.
 - Five analytical figures and `reports/results/eda_summary.json` generated. Duplicate messages will remain together during splitting.
 - TF-IDF (unigram/bigram) + Logistic Regression trained and persisted locally; held-out evaluation completed on 1,114 messages.
 - Baseline held-out metrics: accuracy 0.9623, spam precision 1.0000, spam recall 0.7181, spam F1 0.8359, macro F1 0.9073.
+- Verified and fine-tuned Google BERT-Tiny (`google/bert_uncased_L-2_H-128_A-2`; 2 layers, 128 hidden units) using Hugging Face Transformers on CPU for 2 epochs.
+- Transformer held-out metrics on the same 1,114 samples: accuracy 0.9820, spam precision 0.9778, spam recall 0.8859, spam F1 0.9296, macro F1 0.9596.
 
 ## Pending milestones
 - Milestone 3: Hugging Face Transformer experiment.
@@ -33,12 +35,17 @@ Milestone 2 — Traditional ML baseline.
 - `pytest -q tests/test_data_loader.py tests/test_preprocessing.py` — 8 passed.
 - `pytest -q tests/test_data_loader.py tests/test_preprocessing.py tests/test_baseline.py tests/test_evaluation.py` — 15 passed.
 - `python -m src.train_baseline` — succeeded; 1,114 held-out predictions saved.
+- Hugging Face model-card/config inspection — verified English BERT-Tiny, 2 layers and 128 hidden units.
+- `python -m src.train_transformer` — succeeded; fine-tuned on CPU for 2 epochs.
+- Transformer artifact load and live local prediction check — succeeded; train/test IDs are disjoint.
+- `pytest -q` — 29 passed.
 
 ## Test results
 - Dataset and preprocessing tests: 8 passed.
 
 ## Models trained
 - TF-IDF + Logistic Regression, fitted on the training partition and saved under ignored `models/`.
+- Fine-tuned Hugging Face BERT-Tiny, saved locally under ignored `models/`.
 
 ## Experiments executed
 - None.
@@ -49,4 +56,4 @@ Milestone 2 — Traditional ML baseline.
 - Python 3.14 and CPU-only compute constrain model/dependency compatibility; Hugging Face feasibility will be assessed without inventing results.
 
 ## Latest Git commit
-- `feat: implement TF-IDF logistic regression baseline` (Milestone 2).
+- `feat: implement Hugging Face transformer classifier` (Milestone 3).

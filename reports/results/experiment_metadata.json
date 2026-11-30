@@ -6,6 +6,16 @@
   "split_strategy": "StratifiedGroupKFold; exact duplicate SMS texts stay in one partition",
   "random_seed": 42,
   "models": {
-    "logistic_regression": "scikit-learn TF-IDF + LogisticRegression"
+    "logistic_regression": "scikit-learn TF-IDF + LogisticRegression",
+    "huggingface_transformer": "google/bert_uncased_L-2_H-128_A-2"
+  },
+  "transformer": {
+    "fine_tuned": true,
+    "device": "cpu",
+    "epochs": 2,
+    "batch_size": 16,
+    "max_length": 128,
+    "validation_size": 446,
+    "best_validation_loss": 0.08858350664377213
   }
 }
