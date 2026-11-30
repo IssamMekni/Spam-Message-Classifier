@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 3 — Hugging Face Transformer.
+Milestone 4 — Gemini API integration and prompt engineering.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -13,6 +13,9 @@ Milestone 3 — Hugging Face Transformer.
 - Baseline held-out metrics: accuracy 0.9623, spam precision 1.0000, spam recall 0.7181, spam F1 0.8359, macro F1 0.9073.
 - Verified and fine-tuned Google BERT-Tiny (`google/bert_uncased_L-2_H-128_A-2`; 2 layers, 128 hidden units) using Hugging Face Transformers on CPU for 2 epochs.
 - Transformer held-out metrics on the same 1,114 samples: accuracy 0.9820, spam precision 0.9778, spam recall 0.8859, spam F1 0.9296, macro F1 0.9596.
+- Official Google Gen AI SDK integration, strict JSON schema validation, bounded retries, privacy-conscious hashed cache, and distinct zero-shot/few-shot/strict strategies implemented.
+- Gemini default set to the documented stable `gemini-3.8-flash`; API key is absent from the environment, so no Gemini requests or Gemini metrics were produced.
+- Deterministic 100-message stratified Gemini comparison subset saved; local models evaluated on those exact same messages (logistic regression accuracy 0.9700 / spam recall 0.7692; Transformer accuracy 0.9800 / spam recall 0.8462).
 
 ## Pending milestones
 - Milestone 3: Hugging Face Transformer experiment.
@@ -39,6 +42,8 @@ Milestone 3 — Hugging Face Transformer.
 - `python -m src.train_transformer` — succeeded; fine-tuned on CPU for 2 epochs.
 - Transformer artifact load and live local prediction check — succeeded; train/test IDs are disjoint.
 - `pytest -q` — 29 passed.
+- `pytest -q` — 31 passed, including mocked Gemini success, invalid response, missing key, timeout, rate limit, retry, and cache tests.
+- `python -m src.run_gemini_experiments` — completed with `GEMINI_API_KEY` unset; recorded API-unavailable status and matching local subset metrics without external calls.
 
 ## Test results
 - Dataset and preprocessing tests: 8 passed.
@@ -51,9 +56,9 @@ Milestone 3 — Hugging Face Transformer.
 - None.
 
 ## Known issues and important decisions
-- Gemini credentials are not configured in the environment. The API integration will remain optional.
+- Gemini credentials are not configured in the environment; live Gemini prompt metrics remain pending. A credential appeared in the user-provided task specification; it was not used, copied, logged, or committed and should be revoked/rotated.
 - A credential was included in the user-provided task specification; it will not be used, copied, logged, or committed. It should be revoked and replaced before any Gemini use.
 - Python 3.14 and CPU-only compute constrain model/dependency compatibility; Hugging Face feasibility will be assessed without inventing results.
 
 ## Latest Git commit
-- `feat: implement Hugging Face transformer classifier` (Milestone 3).
+- `feat: integrate Gemini zero-shot and few-shot classification` (Milestone 4).
