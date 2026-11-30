@@ -1,14 +1,16 @@
 # Project Status
 
 ## Current milestone
-Milestone 0 — Repository inspection and initialization.
+Milestone 1 — Dataset and EDA.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
 - Project structure, dependency manifest, environment template, and ignore rules initialized.
+- UCI archive downloaded and retained locally; raw data validated and processed into 5,572 records.
+- EDA completed; class distribution is 4,825 ham (86.594%) and 747 spam (13.406%); 703 rows belong to repeated exact-text groups.
+- Five analytical figures and `reports/results/eda_summary.json` generated. Duplicate messages will remain together during splitting.
 
 ## Pending milestones
-- Milestone 1: dataset acquisition, preprocessing, EDA, and figures.
 - Milestone 2: TF-IDF / Logistic Regression baseline.
 - Milestone 3: Hugging Face Transformer experiment.
 - Milestone 4: Gemini integration and prompt engineering.
@@ -24,12 +26,16 @@ Milestone 0 — Repository inspection and initialization.
 - `python --version` — Python 3.14.2.
 - Resource probe — 2 CPU cores, approximately 5.7 GiB available memory; no installed PyTorch or GPU.
 - UCI archive HTTP header check — reachable.
+- `python -m pip install -r requirements.txt` — succeeded, including CPU-only PyTorch 2.15.0.
+- `python -m src.data_loader` — succeeded; processed 5,572 records.
+- `python -m src.exploratory_analysis` — succeeded; generated actual EDA figures.
+- `pytest -q tests/test_data_loader.py tests/test_preprocessing.py` — 8 passed.
 
 ## Test results
-- No tests run yet; project dependencies are not installed.
+- Dataset and preprocessing tests: 8 passed.
 
 ## Models trained
-- None.
+- None yet.
 
 ## Experiments executed
 - None.
@@ -40,4 +46,4 @@ Milestone 0 — Repository inspection and initialization.
 - Python 3.14 and CPU-only compute constrain model/dependency compatibility; Hugging Face feasibility will be assessed without inventing results.
 
 ## Latest Git commit
-- `chore: initialize SMS spam classification project` (Milestone 0).
+- `feat: add dataset download and preprocessing pipeline` (Milestone 1).

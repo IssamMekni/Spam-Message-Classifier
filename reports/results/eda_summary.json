@@ -1,0 +1,166 @@
+{
+  "total_messages": 5572,
+  "class_counts": {
+    "ham": 4825,
+    "spam": 747
+  },
+  "class_percentages": {
+    "ham": 86.594,
+    "spam": 13.406
+  },
+  "missing_values": {
+    "id": 0,
+    "label": 0,
+    "text": 0,
+    "character_count": 0,
+    "word_count": 0
+  },
+  "exact_duplicate_text_rows": 703,
+  "unique_message_texts": 5158,
+  "message_length": {
+    "ham": {
+      "mean": 71.36,
+      "median": 52.0
+    },
+    "spam": {
+      "mean": 138.63,
+      "median": 149.0
+    }
+  },
+  "word_count": {
+    "ham": {
+      "mean": 14.42,
+      "median": 11.0
+    },
+    "spam": {
+      "mean": 25.33,
+      "median": 27.0
+    }
+  },
+  "most_frequent_words": {
+    "ham": [
+      {
+        "word": "you",
+        "count": 1866
+      },
+      {
+        "word": "to",
+        "count": 1562
+      },
+      {
+        "word": "the",
+        "count": 1133
+      },
+      {
+        "word": "and",
+        "count": 858
+      },
+      {
+        "word": "in",
+        "count": 823
+      },
+      {
+        "word": "me",
+        "count": 777
+      },
+      {
+        "word": "my",
+        "count": 754
+      },
+      {
+        "word": "is",
+        "count": 738
+      },
+      {
+        "word": "it",
+        "count": 623
+      },
+      {
+        "word": "of",
+        "count": 526
+      },
+      {
+        "word": "for",
+        "count": 507
+      },
+      {
+        "word": "that",
+        "count": 500
+      },
+      {
+        "word": "have",
+        "count": 443
+      },
+      {
+        "word": "but",
+        "count": 441
+      },
+      {
+        "word": "so",
+        "count": 436
+      }
+    ],
+    "spam": [
+      {
+        "word": "to",
+        "count": 691
+      },
+      {
+        "word": "call",
+        "count": 355
+      },
+      {
+        "word": "you",
+        "count": 290
+      },
+      {
+        "word": "your",
+        "count": 264
+      },
+      {
+        "word": "free",
+        "count": 224
+      },
+      {
+        "word": "the",
+        "count": 206
+      },
+      {
+        "word": "for",
+        "count": 204
+      },
+      {
+        "word": "now",
+        "count": 202
+      },
+      {
+        "word": "or",
+        "count": 188
+      },
+      {
+        "word": "txt",
+        "count": 163
+      },
+      {
+        "word": "is",
+        "count": 158
+      },
+      {
+        "word": "on",
+        "count": 145
+      },
+      {
+        "word": "ur",
+        "count": 144
+      },
+      {
+        "word": "have",
+        "count": 135
+      },
+      {
+        "word": "from",
+        "count": 131
+      }
+    ]
+  }
+}

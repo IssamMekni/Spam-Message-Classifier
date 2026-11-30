@@ -13,10 +13,6 @@ data/processed/*
 !data/processed/.gitkeep
 models/*
 !models/.gitkeep
-reports/figures/*
-!reports/figures/.gitkeep
-reports/results/*
-!reports/results/.gitkeep
 *.joblib
 *.pt
 *.bin
