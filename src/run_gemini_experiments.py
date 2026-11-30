@@ -15,7 +15,7 @@ from src.evaluation import calculate_metrics, stratified_sample_indices
 from src.gemini_classifier import DEFAULT_MODEL, GeminiClassificationError, GeminiClassifier
 from src.preprocessing import split_indices
 from src.prompt_templates import select_few_shot_examples
-from src.visualization import save_metric_comparisons, write_json
+from src.visualization import save_gemini_prompt_comparison, write_json
 
 STRATEGIES: tuple[Literal["zero_shot", "few_shot", "strict"], ...] = (
     "zero_shot",
@@ -179,7 +179,7 @@ def run_experiments() -> dict[str, Any]:
     )
     metadata["gemini_comparison"]["local_models_same_subset"] = comparison
     write_json(metadata_path, metadata)
-    save_metric_comparisons(sample_metrics)
+    save_gemini_prompt_comparison(sample_metrics)
     return metadata["gemini_comparison"]
 
 

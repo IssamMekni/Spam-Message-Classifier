@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 4 — Gemini API integration and prompt engineering.
+Milestone 5 — Evaluation and error analysis.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -16,6 +16,8 @@ Milestone 4 — Gemini API integration and prompt engineering.
 - Official Google Gen AI SDK integration, strict JSON schema validation, bounded retries, privacy-conscious hashed cache, and distinct zero-shot/few-shot/strict strategies implemented.
 - Gemini default set to the documented stable `gemini-3.8-flash`; API key is absent from the environment, so no Gemini requests or Gemini metrics were produced.
 - Deterministic 100-message stratified Gemini comparison subset saved; local models evaluated on those exact same messages (logistic regression accuracy 0.9700 / spam recall 0.7692; Transformer accuracy 0.9800 / spam recall 0.8462).
+- Shared evaluation utilities, held-out/subset comparison charts, inference latency chart, and an actual redacted error analysis generated.
+- False negatives/positives on the 1,114-message full test set: Logistic Regression 42/0; Transformer 17/3.
 
 ## Pending milestones
 - Milestone 3: Hugging Face Transformer experiment.
@@ -44,6 +46,8 @@ Milestone 4 — Gemini API integration and prompt engineering.
 - `pytest -q` — 29 passed.
 - `pytest -q` — 31 passed, including mocked Gemini success, invalid response, missing key, timeout, rate limit, retry, and cache tests.
 - `python -m src.run_gemini_experiments` — completed with `GEMINI_API_KEY` unset; recorded API-unavailable status and matching local subset metrics without external calls.
+- `python -m src.evaluation` — generated local and same-subset comparison figures plus redacted error analysis.
+- `pytest -q` after evaluation changes — 33 passed.
 
 ## Test results
 - Dataset and preprocessing tests: 8 passed.
@@ -61,4 +65,4 @@ Milestone 4 — Gemini API integration and prompt engineering.
 - Python 3.14 and CPU-only compute constrain model/dependency compatibility; Hugging Face feasibility will be assessed without inventing results.
 
 ## Latest Git commit
-- `feat: integrate Gemini zero-shot and few-shot classification` (Milestone 4).
+- `feat: add quantitative evaluation and experiment visualizations` (Milestone 5).

@@ -1,0 +1,92 @@
+{
+  "logistic_regression": {
+    "evaluated_samples": 1114,
+    "false_positive_count": 0,
+    "false_negative_count": 42,
+    "median_false_positive_characters": null,
+    "median_false_negative_characters": 140.0,
+    "representative_errors": [
+      {
+        "error_type": "false_negative",
+        "true_label": "spam",
+        "predicted_label": "ham",
+        "message_redacted": "FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, £1.50 to rcv",
+        "character_count": 147,
+        "word_count": 32
+      },
+      {
+        "error_type": "false_negative",
+        "true_label": "spam",
+        "predicted_label": "ham",
+        "message_redacted": "As a valued customer, I am pleased to advise you that following recent review of your Mob No. you are awarded with a £1500 Bonus Prize, call [PHONE]",
+        "character_count": 152,
+        "word_count": 28
+      },
+      {
+        "error_type": "false_negative",
+        "true_label": "spam",
+        "predicted_label": "ham",
+        "message_redacted": "Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur mob? Join the UK's largest Dogging Network bt Txting GRAVEL to 69888! Nt. ec2a. 31p.msg@150p",
+        "character_count": 162,
+        "word_count": 28
+      }
+    ]
+  },
+  "huggingface_transformer": {
+    "evaluated_samples": 1114,
+    "false_positive_count": 3,
+    "false_negative_count": 17,
+    "median_false_positive_characters": 149.0,
+    "median_false_negative_characters": 136.0,
+    "representative_errors": [
+      {
+        "error_type": "false_positive",
+        "true_label": "ham",
+        "predicted_label": "spam",
+        "message_redacted": "Yun ah.the ubi one say if ü wan call by tomorrow.call [PHONE] [PERSON].ere only got bus8,22,65,61,66,382. Ubi cres,ubi tech park.6ph for 1st 5wkg days.èn",
+        "character_count": 160,
+        "word_count": 26
+      },
+      {
+        "error_type": "false_positive",
+        "true_label": "ham",
+        "predicted_label": "spam",
+        "message_redacted": "YEH I AM DEF UP4 SOMETHING SAT,JUST GOT PAYED2DAY & I HAVBEEN GIVEN A£50 PAY RISE 4MY WORK & HAVEBEEN MADE PRESCHOOLCO-ORDINATOR 2I AM FEELINGOOD LUV",
+        "character_count": 149,
+        "word_count": 26
+      },
+      {
+        "error_type": "false_positive",
+        "true_label": "ham",
+        "predicted_label": "spam",
+        "message_redacted": "Leave it wif me lar... Ü wan to carry meh so heavy... Is da num [PHONE] familiar to ü?",
+        "character_count": 87,
+        "word_count": 19
+      },
+      {
+        "error_type": "false_negative",
+        "true_label": "spam",
+        "predicted_label": "ham",
+        "message_redacted": "FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, £1.50 to rcv",
+        "character_count": 147,
+        "word_count": 32
+      },
+      {
+        "error_type": "false_negative",
+        "true_label": "spam",
+        "predicted_label": "ham",
+        "message_redacted": "You have an important customer service announcement from PREMIER.",
+        "character_count": 65,
+        "word_count": 9
+      },
+      {
+        "error_type": "false_negative",
+        "true_label": "spam",
+        "predicted_label": "ham",
+        "message_redacted": "Filthy stories and GIRLS waiting for your",
+        "character_count": 41,
+        "word_count": 7
+      }
+    ]
+  }
+}
