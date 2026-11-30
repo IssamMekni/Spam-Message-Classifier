@@ -68,6 +68,7 @@ def test_gemini_rejects_malformed_or_invalid_response(tmp_path, body):
 
 def test_gemini_requires_key_without_injected_client(monkeypatch, tmp_path):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr("src.gemini_classifier.load_dotenv", lambda: None)
     with pytest.raises(ValueError, match="GEMINI_API_KEY"):
         GeminiClassifier(cache_path=tmp_path / "cache.json")
 

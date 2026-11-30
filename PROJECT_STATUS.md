@@ -54,6 +54,7 @@ Milestone 9 — Final quality assurance (complete).
 - `python -m src.create_presentation` — generated 14-slide PowerPoint with 3 actual project figures; file reopened and slide count/metrics verified.
 - `pytest -q` — 37 passed after notebook execution.
 - Final `pytest -q` — 37 passed.
+- After adding a local `.env`, the missing-key unit test initially loaded that file and failed; isolated dotenv loading in that test, then `pytest -q tests/test_gemini.py tests/test_prompt_templates.py` — 13 passed and full `pytest -q` — 37 passed.
 - Final metric/prediction consistency check — passed; train/test and validation memberships verified.
 - Real Logistic Regression CSV batch + export smoke test — passed.
 - Final report/notebook/presentation artifact checks — passed; 14 slides and 15-minute notes confirmed.
@@ -80,4 +81,4 @@ Milestone 9 — Final quality assurance (complete).
 - Python 3.14 and CPU-only compute were handled with CPU-compatible dependencies and a compact fine-tuned encoder.
 
 ## Latest Git commit
-- `chore: record final project validation` (Milestone 9).
+- `test: isolate Gemini missing-key test from local env`.
