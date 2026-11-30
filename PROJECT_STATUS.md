@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 8 — Academic report and presentation.
+Milestone 7 — Notebook and automated tests.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -23,6 +23,7 @@ Milestone 8 — Academic report and presentation.
 - Academic report drafted from actual saved metrics and redacted errors; 14-slide PowerPoint and timed presenter notes generated.
 
 ## Pending milestones
+- Milestone 8: report and presentation.
 - Milestone 9: final quality assurance.
 
 ## Commands executed
@@ -73,4 +74,4 @@ Milestone 8 — Academic report and presentation.
 - Python 3.14 and CPU-only compute were handled with CPU-compatible dependencies and a compact fine-tuned encoder.
 
 ## Latest Git commit
-- `fix: define strict prompt label semantics` (Gemini prompt follow-up).
+- `test: add notebook experiment workflow` (Milestone 7).
