@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 7 — Notebook and automated tests.
+Milestone 8 — Academic report and presentation.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -23,7 +23,6 @@ Milestone 7 — Notebook and automated tests.
 - Academic report drafted from actual saved metrics and redacted errors; 14-slide PowerPoint and timed presenter notes generated.
 
 ## Pending milestones
-- Milestone 8: report and presentation.
 - Milestone 9: final quality assurance.
 
 ## Commands executed
@@ -74,4 +73,4 @@ Milestone 7 — Notebook and automated tests.
 - Python 3.14 and CPU-only compute were handled with CPU-compatible dependencies and a compact fine-tuned encoder.
 
 ## Latest Git commit
-- `test: add notebook experiment workflow` (Milestone 7).
+- `docs: add complete academic report and presentation` (Milestone 8).

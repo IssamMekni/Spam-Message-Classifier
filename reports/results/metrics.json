@@ -43,10 +43,10 @@
         "support": 1114.0
       }
     },
-    "total_inference_seconds": 0.7477322059962717,
-    "average_latency_seconds": 0.0006712138294401002,
-    "median_latency_seconds": 0.0006006585000477571,
-    "training_seconds": 0.24216277100003936,
+    "total_inference_seconds": 0.9469063729961817,
+    "average_latency_seconds": 0.0008500057208224252,
+    "median_latency_seconds": 0.0007283739998911187,
+    "training_seconds": 0.21229327299988654,
     "model_identifier": "scikit-learn TF-IDF + LogisticRegression",
     "test_sample_count": 1114
   },
@@ -94,10 +94,10 @@
         "support": 1114.0
       }
     },
-    "total_inference_seconds": 1.5248778630000288,
-    "average_latency_seconds": 0.0013688311157989484,
-    "median_latency_seconds": 0.0013688311157989486,
-    "training_seconds": 114.2374051390002,
+    "total_inference_seconds": 1.4898883669998213,
+    "average_latency_seconds": 0.001337422232495351,
+    "median_latency_seconds": 0.0013374222324953513,
+    "training_seconds": 110.76244564600029,
     "model_identifier": "google/bert_uncased_L-2_H-128_A-2",
     "fine_tuned": true,
     "device": "cpu",
@@ -151,9 +151,9 @@
           "support": 100.0
         }
       },
-      "total_inference_seconds": 0.06943956000009166,
-      "average_latency_seconds": 0.0006943956000009166,
-      "median_latency_seconds": 0.0006070675000273695
+      "total_inference_seconds": 0.08469600899979923,
+      "average_latency_seconds": 0.0008469600899979924,
+      "median_latency_seconds": 0.0007640004998847871
     },
     "transformer": {
       "sample_count": 100,
