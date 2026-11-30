@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 5 — Evaluation and error analysis.
+Milestone 6 — Streamlit application.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -18,6 +18,7 @@ Milestone 5 — Evaluation and error analysis.
 - Deterministic 100-message stratified Gemini comparison subset saved; local models evaluated on those exact same messages (logistic regression accuracy 0.9700 / spam recall 0.7692; Transformer accuracy 0.9800 / spam recall 0.8462).
 - Shared evaluation utilities, held-out/subset comparison charts, inference latency chart, and an actual redacted error analysis generated.
 - False negatives/positives on the 1,114-message full test set: Logistic Regression 42/0; Transformer 17/3.
+- Streamlit sections implemented for single-message classification, CSV batch classification/export, fair results dashboard, and methodology; startup works without Gemini credentials.
 
 ## Pending milestones
 - Milestone 3: Hugging Face Transformer experiment.
@@ -48,6 +49,9 @@ Milestone 5 — Evaluation and error analysis.
 - `python -m src.run_gemini_experiments` — completed with `GEMINI_API_KEY` unset; recorded API-unavailable status and matching local subset metrics without external calls.
 - `python -m src.evaluation` — generated local and same-subset comparison figures plus redacted error analysis.
 - `pytest -q` after evaluation changes — 33 passed.
+- `pytest -q` after Streamlit tests — 37 passed.
+- App model-discovery and single-message smoke test — both local models loaded and returned valid labels.
+- `python -m streamlit run app.py --server.headless true --server.port 8501` — started; `/` returned HTTP 200 and health endpoint returned `ok`.
 
 ## Test results
 - Dataset and preprocessing tests: 8 passed.
@@ -65,4 +69,4 @@ Milestone 5 — Evaluation and error analysis.
 - Python 3.14 and CPU-only compute constrain model/dependency compatibility; Hugging Face feasibility will be assessed without inventing results.
 
 ## Latest Git commit
-- `feat: add quantitative evaluation and experiment visualizations` (Milestone 5).
+- `feat: build Streamlit classification application` (Milestone 6).
