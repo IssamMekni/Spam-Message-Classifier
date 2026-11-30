@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 6 — Streamlit application.
+Milestone 8 — Academic report and presentation.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -19,14 +19,10 @@ Milestone 6 — Streamlit application.
 - Shared evaluation utilities, held-out/subset comparison charts, inference latency chart, and an actual redacted error analysis generated.
 - False negatives/positives on the 1,114-message full test set: Logistic Regression 42/0; Transformer 17/3.
 - Streamlit sections implemented for single-message classification, CSV batch classification/export, fair results dashboard, and methodology; startup works without Gemini credentials.
+- Notebook created and executed top-to-bottom successfully; all 8 code cells completed without errors.
+- Academic report drafted from actual saved metrics and redacted errors; 14-slide PowerPoint and timed presenter notes generated.
 
 ## Pending milestones
-- Milestone 3: Hugging Face Transformer experiment.
-- Milestone 4: Gemini integration and prompt engineering.
-- Milestone 5: common evaluation and error analysis.
-- Milestone 6: Streamlit application.
-- Milestone 7: notebook and automated tests.
-- Milestone 8: report and presentation.
 - Milestone 9: final quality assurance.
 
 ## Commands executed
@@ -52,21 +48,29 @@ Milestone 6 — Streamlit application.
 - `pytest -q` after Streamlit tests — 37 passed.
 - App model-discovery and single-message smoke test — both local models loaded and returned valid labels.
 - `python -m streamlit run app.py --server.headless true --server.port 8501` — started; `/` returned HTTP 200 and health endpoint returned `ok`.
+- `python -m jupyter nbconvert --to notebook --execute notebooks/experiments.ipynb --output experiments.executed.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=900` — all 8 code cells succeeded.
+- `python -m src.create_presentation` — generated 14-slide PowerPoint with 3 actual project figures; file reopened and slide count/metrics verified.
+- `pytest -q` — 37 passed after notebook execution.
 
 ## Test results
-- Dataset and preprocessing tests: 8 passed.
+- Full suite: 37 passed.
+- Notebook: valid nbformat; all code cells executed with no errors.
+- Streamlit startup, app shell, health endpoint, local model discovery, and single-message prediction paths verified.
 
 ## Models trained
 - TF-IDF + Logistic Regression, fitted on the training partition and saved under ignored `models/`.
 - Fine-tuned Hugging Face BERT-Tiny, saved locally under ignored `models/`.
 
 ## Experiments executed
-- None.
+- UCI data validation and EDA on 5,572 observed records.
+- TF-IDF / Logistic Regression and fine-tuned BERT-Tiny on the same 1,114-message held-out set.
+- Gemini comparison subset selected (100 stratified held-out messages); both local models evaluated on those same IDs.
+- Gemini API experiments not run; environment API key is absent.
 
 ## Known issues and important decisions
-- Gemini credentials are not configured in the environment; live Gemini prompt metrics remain pending. A credential appeared in the user-provided task specification; it was not used, copied, logged, or committed and should be revoked/rotated.
-- A credential was included in the user-provided task specification; it will not be used, copied, logged, or committed. It should be revoked and replaced before any Gemini use.
-- Python 3.14 and CPU-only compute constrain model/dependency compatibility; Hugging Face feasibility will be assessed without inventing results.
+- Gemini credentials are not configured in the environment; live prompt metrics, API latency, token usage, and costs remain unavailable.
+- A credential appeared in the user-provided task specification; it was not used, copied, logged, or committed and should be revoked/rotated.
+- Python 3.14 and CPU-only compute were handled with CPU-compatible dependencies and a compact fine-tuned encoder.
 
 ## Latest Git commit
-- `feat: build Streamlit classification application` (Milestone 6).
+- `fix: define strict prompt label semantics` (Gemini prompt follow-up).
