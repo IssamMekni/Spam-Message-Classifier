@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 8 — Academic report and presentation.
+Milestone 9 — Final quality assurance (complete).
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -21,9 +21,11 @@ Milestone 8 — Academic report and presentation.
 - Streamlit sections implemented for single-message classification, CSV batch classification/export, fair results dashboard, and methodology; startup works without Gemini credentials.
 - Notebook created and executed top-to-bottom successfully; all 8 code cells completed without errors.
 - Academic report drafted from actual saved metrics and redacted errors; 14-slide PowerPoint and timed presenter notes generated.
+- Final saved metrics were recomputed from predictions and matched exactly; train/test and validation IDs were checked for leakage.
+- Real local CSV batch inference and CSV export passed; report images, notebook, presentation slides, notes, and saved results were validated.
 
 ## Pending milestones
-- Milestone 9: final quality assurance.
+- None.
 
 ## Commands executed
 - `git status --short --branch`
@@ -51,11 +53,16 @@ Milestone 8 — Academic report and presentation.
 - `python -m jupyter nbconvert --to notebook --execute notebooks/experiments.ipynb --output experiments.executed.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=900` — all 8 code cells succeeded.
 - `python -m src.create_presentation` — generated 14-slide PowerPoint with 3 actual project figures; file reopened and slide count/metrics verified.
 - `pytest -q` — 37 passed after notebook execution.
+- Final `pytest -q` — 37 passed.
+- Final metric/prediction consistency check — passed; train/test and validation memberships verified.
+- Real Logistic Regression CSV batch + export smoke test — passed.
+- Final report/notebook/presentation artifact checks — passed; 14 slides and 15-minute notes confirmed.
 
 ## Test results
 - Full suite: 37 passed.
 - Notebook: valid nbformat; all code cells executed with no errors.
 - Streamlit startup, app shell, health endpoint, local model discovery, and single-message prediction paths verified.
+- Saved local evaluation metrics match recomputation from the 1,114 persisted predictions.
 
 ## Models trained
 - TF-IDF + Logistic Regression, fitted on the training partition and saved under ignored `models/`.
@@ -73,4 +80,4 @@ Milestone 8 — Academic report and presentation.
 - Python 3.14 and CPU-only compute were handled with CPU-compatible dependencies and a compact fine-tuned encoder.
 
 ## Latest Git commit
-- `docs: add complete academic report and presentation` (Milestone 8).
+- `chore: record final project validation` (Milestone 9).
