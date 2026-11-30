@@ -204,7 +204,7 @@ def main() -> None:
                                 max_messages=limit,
                                 progress_callback=progress.progress,
                             )
-                            st.dataframe(result, use_container_width=True)
+                            st.dataframe(result, width="stretch")
                             st.download_button(
                                 "Download classifications CSV",
                                 result.to_csv(index=False).encode("utf-8"),
@@ -239,7 +239,7 @@ def main() -> None:
                         for name, values in entries.items()
                     ]
                 )
-                st.dataframe(summary, use_container_width=True)
+                st.dataframe(summary, width="stretch")
                 for name, values in entries.items():
                     matrix = values.get("confusion_matrix")
                     if matrix:

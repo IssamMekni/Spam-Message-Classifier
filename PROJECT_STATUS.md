@@ -14,7 +14,7 @@ Milestone 9 — Final quality assurance (complete).
 - Verified and fine-tuned Google BERT-Tiny (`google/bert_uncased_L-2_H-128_A-2`; 2 layers, 128 hidden units) using Hugging Face Transformers on CPU for 2 epochs.
 - Transformer held-out metrics on the same 1,114 samples: accuracy 0.9820, spam precision 0.9778, spam recall 0.8859, spam F1 0.9296, macro F1 0.9596.
 - Official Google Gen AI SDK integration, strict JSON schema validation, bounded retries, privacy-conscious hashed cache, and distinct zero-shot/few-shot/strict strategies implemented.
-- Gemini default set to the documented stable `gemini-3.8-flash`; API key is absent from the environment, so no Gemini requests or Gemini metrics were produced.
+- Gemini default set to the documented stable `gemini-3.8-flash`; the ignored local `.env` now has API configuration, but no live calls or Gemini metrics have been produced.
 - Deterministic 100-message stratified Gemini comparison subset saved; local models evaluated on those exact same messages (logistic regression accuracy 0.9700 / spam recall 0.7692; Transformer accuracy 0.9800 / spam recall 0.8462).
 - Shared evaluation utilities, held-out/subset comparison charts, inference latency chart, and an actual redacted error analysis generated.
 - False negatives/positives on the 1,114-message full test set: Logistic Regression 42/0; Transformer 17/3.
@@ -23,6 +23,8 @@ Milestone 9 — Final quality assurance (complete).
 - Academic report drafted from actual saved metrics and redacted errors; 14-slide PowerPoint and timed presenter notes generated.
 - Final saved metrics were recomputed from predictions and matched exactly; train/test and validation IDs were checked for leakage.
 - Real local CSV batch inference and CSV export passed; report images, notebook, presentation slides, notes, and saved results were validated.
+- With the user's local `.env` configured, the Streamlit app lists all 3 Gemini strategies; the app script rendered through `AppTest` without exceptions and the server health/root endpoints returned `ok` / HTTP 200.
+- Added offline tests for Gemini strategy selection and few-shot example routing from the Streamlit app. Updated deprecated Streamlit dataframe width arguments.
 
 ## Pending milestones
 - None.
@@ -54,15 +56,20 @@ Milestone 9 — Final quality assurance (complete).
 - `python -m src.create_presentation` — generated 14-slide PowerPoint with 3 actual project figures; file reopened and slide count/metrics verified.
 - `pytest -q` — 37 passed after notebook execution.
 - Final `pytest -q` — 37 passed.
+- `pytest -q` after Gemini app-path coverage — 41 passed.
+- `streamlit.testing.v1.AppTest` — app rendered without exceptions and exposed the three configured Gemini strategies.
+- Streamlit server smoke test — health endpoint `ok`; root returned HTTP 200.
+- Google Gen AI SDK structured-output configuration constructed successfully without network calls.
 - After adding a local `.env`, the missing-key unit test initially loaded that file and failed; isolated dotenv loading in that test, then `pytest -q tests/test_gemini.py tests/test_prompt_templates.py` — 13 passed and full `pytest -q` — 37 passed.
 - Final metric/prediction consistency check — passed; train/test and validation memberships verified.
 - Real Logistic Regression CSV batch + export smoke test — passed.
 - Final report/notebook/presentation artifact checks — passed; 14 slides and 15-minute notes confirmed.
 
 ## Test results
-- Full suite: 37 passed.
+- Full suite: 41 passed.
 - Notebook: valid nbformat; all code cells executed with no errors.
 - Streamlit startup, app shell, health endpoint, local model discovery, and single-message prediction paths verified.
+- Gemini client and app routing are verified using mocked responses; no live Google API call was made.
 - Saved local evaluation metrics match recomputation from the 1,114 persisted predictions.
 
 ## Models trained
@@ -76,9 +83,9 @@ Milestone 9 — Final quality assurance (complete).
 - Gemini API experiments not run; environment API key is absent.
 
 ## Known issues and important decisions
-- Gemini credentials are not configured in the environment; live prompt metrics, API latency, token usage, and costs remain unavailable.
+- Gemini credentials are configured only in the ignored local `.env`; no live API request was made during this validation, so actual key acceptance, endpoint/model access, live prompt metrics, latency, token usage, and costs remain unverified.
 - A credential appeared in the user-provided task specification; it was not used, copied, logged, or committed and should be revoked/rotated.
 - Python 3.14 and CPU-only compute were handled with CPU-compatible dependencies and a compact fine-tuned encoder.
 
 ## Latest Git commit
-- `test: isolate Gemini missing-key test from local env`.
+- `fix: validate configured Gemini paths in Streamlit app`.
