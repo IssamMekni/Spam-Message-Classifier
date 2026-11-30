@@ -1,7 +1,7 @@
 # Project Status
 
 ## Current milestone
-Milestone 1 — Dataset and EDA.
+Milestone 2 — Traditional ML baseline.
 
 ## Completed milestones
 - Repository inspected; created branch `feat/llm-sms-spam-classifier`.
@@ -9,9 +9,10 @@ Milestone 1 — Dataset and EDA.
 - UCI archive downloaded and retained locally; raw data validated and processed into 5,572 records.
 - EDA completed; class distribution is 4,825 ham (86.594%) and 747 spam (13.406%); 703 rows belong to repeated exact-text groups.
 - Five analytical figures and `reports/results/eda_summary.json` generated. Duplicate messages will remain together during splitting.
+- TF-IDF (unigram/bigram) + Logistic Regression trained and persisted locally; held-out evaluation completed on 1,114 messages.
+- Baseline held-out metrics: accuracy 0.9623, spam precision 1.0000, spam recall 0.7181, spam F1 0.8359, macro F1 0.9073.
 
 ## Pending milestones
-- Milestone 2: TF-IDF / Logistic Regression baseline.
 - Milestone 3: Hugging Face Transformer experiment.
 - Milestone 4: Gemini integration and prompt engineering.
 - Milestone 5: common evaluation and error analysis.
@@ -30,12 +31,14 @@ Milestone 1 — Dataset and EDA.
 - `python -m src.data_loader` — succeeded; processed 5,572 records.
 - `python -m src.exploratory_analysis` — succeeded; generated actual EDA figures.
 - `pytest -q tests/test_data_loader.py tests/test_preprocessing.py` — 8 passed.
+- `pytest -q tests/test_data_loader.py tests/test_preprocessing.py tests/test_baseline.py tests/test_evaluation.py` — 15 passed.
+- `python -m src.train_baseline` — succeeded; 1,114 held-out predictions saved.
 
 ## Test results
 - Dataset and preprocessing tests: 8 passed.
 
 ## Models trained
-- None yet.
+- TF-IDF + Logistic Regression, fitted on the training partition and saved under ignored `models/`.
 
 ## Experiments executed
 - None.
@@ -46,4 +49,4 @@ Milestone 1 — Dataset and EDA.
 - Python 3.14 and CPU-only compute constrain model/dependency compatibility; Hugging Face feasibility will be assessed without inventing results.
 
 ## Latest Git commit
-- `feat: add dataset download and preprocessing pipeline` (Milestone 1).
+- `feat: implement TF-IDF logistic regression baseline` (Milestone 2).

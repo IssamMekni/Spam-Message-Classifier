@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-11-30T22:07:57.517429+00:00",
+  "dataset_size": 5572,
+  "train_size": 4458,
+  "test_size": 1114,
+  "split_strategy": "StratifiedGroupKFold; exact duplicate SMS texts stay in one partition",
+  "random_seed": 42,
+  "models": {
+    "logistic_regression": "scikit-learn TF-IDF + LogisticRegression"
+  }
+}

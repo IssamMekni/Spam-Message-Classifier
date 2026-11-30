@@ -1,0 +1,53 @@
+{
+  "logistic_regression": {
+    "sample_count": 1114,
+    "accuracy": 0.9622980251346499,
+    "precision": 1.0,
+    "recall": 0.7181208053691275,
+    "f1": 0.8359375,
+    "macro_f1": 0.9073196627789046,
+    "confusion_matrix": [
+      [
+        965,
+        0
+      ],
+      [
+        42,
+        107
+      ]
+    ],
+    "classification_report": {
+      "ham": {
+        "precision": 0.958291956305859,
+        "recall": 1.0,
+        "f1-score": 0.9787018255578094,
+        "support": 965.0
+      },
+      "spam": {
+        "precision": 1.0,
+        "recall": 0.7181208053691275,
+        "f1-score": 0.8359375,
+        "support": 149.0
+      },
+      "accuracy": 0.9622980251346499,
+      "macro avg": {
+        "precision": 0.9791459781529295,
+        "recall": 0.8590604026845637,
+        "f1-score": 0.9073196627789046,
+        "support": 1114.0
+      },
+      "weighted avg": {
+        "precision": 0.9638705007496894,
+        "recall": 0.9622980251346499,
+        "f1-score": 0.9596067766277254,
+        "support": 1114.0
+      }
+    },
+    "total_inference_seconds": 0.7477322059962717,
+    "average_latency_seconds": 0.0006712138294401002,
+    "median_latency_seconds": 0.0006006585000477571,
+    "training_seconds": 0.24216277100003936,
+    "model_identifier": "scikit-learn TF-IDF + LogisticRegression",
+    "test_sample_count": 1114
+  }
+}
