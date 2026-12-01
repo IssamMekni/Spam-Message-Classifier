@@ -1,0 +1,130 @@
+{
+  "timestamp_utc": "2026-11-30T22:17:46.224619+00:00",
+  "dataset_size": 5572,
+  "train_size": 4458,
+  "test_size": 1114,
+  "split_strategy": "StratifiedGroupKFold; exact duplicate SMS texts stay in one partition",
+  "random_seed": 42,
+  "models": {
+    "logistic_regression": "scikit-learn TF-IDF + LogisticRegression",
+    "huggingface_transformer": "google/bert_uncased_L-2_H-128_A-2"
+  },
+  "transformer": {
+    "fine_tuned": true,
+    "device": "cpu",
+    "epochs": 2,
+    "batch_size": 16,
+    "max_length": 128,
+    "validation_size": 446,
+    "best_validation_loss": 0.08858350664377213
+  },
+  "gemini_comparison": {
+    "status": "unavailable",
+    "model_identifier": "gemini-3.8-flash",
+    "sample_count": 100,
+    "sample_ids_file": "gemini_eval_ids.json",
+    "evaluation_limit": 100,
+    "random_seed": 42,
+    "strategies": [
+      "zero_shot",
+      "few_shot",
+      "strict"
+    ],
+    "reason": "GEMINI_API_KEY is not configured.",
+    "local_models_same_subset": {
+      "logistic_regression": {
+        "sample_count": 100,
+        "accuracy": 0.97,
+        "precision": 1.0,
+        "recall": 0.7692307692307693,
+        "f1": 0.8695652173913043,
+        "macro_f1": 0.9263080324244657,
+        "confusion_matrix": [
+          [
+            87,
+            0
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "classification_report": {
+          "ham": {
+            "precision": 0.9666666666666667,
+            "recall": 1.0,
+            "f1-score": 0.9830508474576272,
+            "support": 87.0
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.7692307692307693,
+            "f1-score": 0.8695652173913043,
+            "support": 13.0
+          },
+          "accuracy": 0.97,
+          "macro avg": {
+            "precision": 0.9833333333333334,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.9263080324244657,
+            "support": 100.0
+          },
+          "weighted avg": {
+            "precision": 0.971,
+            "recall": 0.97,
+            "f1-score": 0.9682977155490051,
+            "support": 100.0
+          }
+        },
+        "total_inference_seconds": 0.08469600899979923,
+        "average_latency_seconds": 0.0008469600899979924,
+        "median_latency_seconds": 0.0007640004998847871
+      },
+      "transformer": {
+        "sample_count": 100,
+        "accuracy": 0.98,
+        "precision": 1.0,
+        "recall": 0.8461538461538461,
+        "f1": 0.9166666666666666,
+        "macro_f1": 0.9526515151515151,
+        "confusion_matrix": [
+          [
+            87,
+            0
+          ],
+          [
+            2,
+            11
+          ]
+        ],
+        "classification_report": {
+          "ham": {
+            "precision": 0.9775280898876404,
+            "recall": 1.0,
+            "f1-score": 0.9886363636363636,
+            "support": 87.0
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.9166666666666666,
+            "support": 13.0
+          },
+          "accuracy": 0.98,
+          "macro avg": {
+            "precision": 0.9887640449438202,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9526515151515151,
+            "support": 100.0
+          },
+          "weighted avg": {
+            "precision": 0.9804494382022472,
+            "recall": 0.98,
+            "f1-score": 0.9792803030303031,
+            "support": 100.0
+          }
+        }
+      }
+    }
+  }
+}

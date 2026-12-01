@@ -1,0 +1,233 @@
+{
+  "full_test_set": {
+    "logistic_regression": {
+      "sample_count": 1114,
+      "accuracy": 0.9622980251346499,
+      "precision": 1.0,
+      "recall": 0.7181208053691275,
+      "f1": 0.8359375,
+      "macro_f1": 0.9073196627789046,
+      "confusion_matrix": [
+        [
+          965,
+          0
+        ],
+        [
+          42,
+          107
+        ]
+      ],
+      "classification_report": {
+        "ham": {
+          "precision": 0.958291956305859,
+          "recall": 1.0,
+          "f1-score": 0.9787018255578094,
+          "support": 965.0
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.7181208053691275,
+          "f1-score": 0.8359375,
+          "support": 149.0
+        },
+        "accuracy": 0.9622980251346499,
+        "macro avg": {
+          "precision": 0.9791459781529295,
+          "recall": 0.8590604026845637,
+          "f1-score": 0.9073196627789046,
+          "support": 1114.0
+        },
+        "weighted avg": {
+          "precision": 0.9638705007496894,
+          "recall": 0.9622980251346499,
+          "f1-score": 0.9596067766277254,
+          "support": 1114.0
+        }
+      },
+      "total_inference_seconds": 0.9469063729961817,
+      "average_latency_seconds": 0.0008500057208224252,
+      "median_latency_seconds": 0.0007283739998911187,
+      "training_seconds": 0.21229327299988654,
+      "model_identifier": "scikit-learn TF-IDF + LogisticRegression",
+      "test_sample_count": 1114
+    },
+    "huggingface_transformer": {
+      "sample_count": 1114,
+      "accuracy": 0.9820466786355476,
+      "precision": 0.9777777777777777,
+      "recall": 0.8859060402684564,
+      "f1": 0.9295774647887324,
+      "macro_f1": 0.9596446994725555,
+      "confusion_matrix": [
+        [
+          962,
+          3
+        ],
+        [
+          17,
+          132
+        ]
+      ],
+      "classification_report": {
+        "ham": {
+          "precision": 0.982635342185904,
+          "recall": 0.9968911917098445,
+          "f1-score": 0.9897119341563786,
+          "support": 965.0
+        },
+        "spam": {
+          "precision": 0.9777777777777777,
+          "recall": 0.8859060402684564,
+          "f1-score": 0.9295774647887324,
+          "support": 149.0
+        },
+        "accuracy": 0.9820466786355476,
+        "macro avg": {
+          "precision": 0.9802065599818408,
+          "recall": 0.9413986159891505,
+          "f1-score": 0.9596446994725555,
+          "support": 1114.0
+        },
+        "weighted avg": {
+          "precision": 0.9819856320451402,
+          "recall": 0.9820466786355476,
+          "f1-score": 0.9816688139267743,
+          "support": 1114.0
+        }
+      },
+      "total_inference_seconds": 1.4898883669998213,
+      "average_latency_seconds": 0.001337422232495351,
+      "median_latency_seconds": 0.0013374222324953513,
+      "training_seconds": 110.76244564600029,
+      "model_identifier": "google/bert_uncased_L-2_H-128_A-2",
+      "fine_tuned": true,
+      "device": "cpu",
+      "epochs": 2,
+      "max_length": 128,
+      "best_validation_loss": 0.08858350664377213,
+      "test_sample_count": 1114
+    }
+  },
+  "gemini_subset_comparison": {
+    "logistic_regression": {
+      "sample_count": 100,
+      "accuracy": 0.97,
+      "precision": 1.0,
+      "recall": 0.7692307692307693,
+      "f1": 0.8695652173913043,
+      "macro_f1": 0.9263080324244657,
+      "confusion_matrix": [
+        [
+          87,
+          0
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "classification_report": {
+        "ham": {
+          "precision": 0.9666666666666667,
+          "recall": 1.0,
+          "f1-score": 0.9830508474576272,
+          "support": 87.0
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.7692307692307693,
+          "f1-score": 0.8695652173913043,
+          "support": 13.0
+        },
+        "accuracy": 0.97,
+        "macro avg": {
+          "precision": 0.9833333333333334,
+          "recall": 0.8846153846153846,
+          "f1-score": 0.9263080324244657,
+          "support": 100.0
+        },
+        "weighted avg": {
+          "precision": 0.971,
+          "recall": 0.97,
+          "f1-score": 0.9682977155490051,
+          "support": 100.0
+        }
+      },
+      "total_inference_seconds": 0.08469600899979923,
+      "average_latency_seconds": 0.0008469600899979924,
+      "median_latency_seconds": 0.0007640004998847871
+    },
+    "transformer": {
+      "sample_count": 100,
+      "accuracy": 0.98,
+      "precision": 1.0,
+      "recall": 0.8461538461538461,
+      "f1": 0.9166666666666666,
+      "macro_f1": 0.9526515151515151,
+      "confusion_matrix": [
+        [
+          87,
+          0
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "classification_report": {
+        "ham": {
+          "precision": 0.9775280898876404,
+          "recall": 1.0,
+          "f1-score": 0.9886363636363636,
+          "support": 87.0
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.8461538461538461,
+          "f1-score": 0.9166666666666666,
+          "support": 13.0
+        },
+        "accuracy": 0.98,
+        "macro avg": {
+          "precision": 0.9887640449438202,
+          "recall": 0.9230769230769231,
+          "f1-score": 0.9526515151515151,
+          "support": 100.0
+        },
+        "weighted avg": {
+          "precision": 0.9804494382022472,
+          "recall": 0.98,
+          "f1-score": 0.9792803030303031,
+          "support": 100.0
+        }
+      }
+    }
+  },
+  "error_counts": {
+    "logistic_regression": {
+      "false_positive_count": 0,
+      "false_negative_count": 42
+    },
+    "huggingface_transformer": {
+      "false_positive_count": 3,
+      "false_negative_count": 17
+    }
+  },
+  "figures_generated": [
+    "character_count_by_class.png",
+    "class_distribution.png",
+    "confusion_matrix_hugging_face_transformer.png",
+    "confusion_matrix_logistic_regression.png",
+    "frequent_words_by_class.png",
+    "gemini_subset_latency_comparison.png",
+    "gemini_subset_model_comparison_accuracy.png",
+    "gemini_subset_model_comparison_f1.png",
+    "gemini_subset_model_comparison_recall.png",
+    "inference_latency_comparison.png",
+    "message_length_by_class.png",
+    "model_comparison_accuracy.png",
+    "model_comparison_f1.png",
+    "model_comparison_recall.png",
+    "word_count_by_class.png"
+  ]
+}
